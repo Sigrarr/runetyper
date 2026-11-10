@@ -1,7 +1,7 @@
 
 /* global Updater */
 
-function newElement(tagName, classes, attributes, childNodes) {
+window.newElement = function(tagName, classes, attributes, childNodes) {
     var element = document.createElement(tagName);
 
     if (Array.isArray(classes)) {
@@ -30,11 +30,11 @@ function newElement(tagName, classes, attributes, childNodes) {
     return element;
 }
 
-function newText(text) {
+window.newText = function(text) {
     return document.createTextNode(text);
 }
 
-function removeNode(node) {
+window.removeNode = function(node) {
     node.parentNode.removeChild(node);
     var classes = node.classList;
     if (classes) {
@@ -47,23 +47,23 @@ function removeNode(node) {
     }
 }
 
-function getById(id) {
+window.getById = function(id) {
     return document.getElementById(id);
 }
 
-function getByClass(className) {
+window.getByClass = function(className) {
     return document.getElementsByClassName(className);
 }
 
-function getOneOf(className) {
+window.getOneOf = function(className) {
     return getByClass(className)[0];
 }
 
-function getByPoint(point) {
+window.getByPoint = function(point) {
     return document.elementFromPoint(point.clientX, point.clientY);
 }
 
-function findActiveChild(parent) {
+window.findActiveChild = function(parent) {
     var children = parent.children;
     for (var i = 0; i < children.length; i++) {
         if (children[i].classList.contains("active")) {
@@ -73,7 +73,7 @@ function findActiveChild(parent) {
     return null;
 }
 
-function setProperties(object, properties) {
+window.setProperties = function(object, properties) {
     for (var key in properties) {
         object[key] = properties[key];
     }

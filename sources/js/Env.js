@@ -1,5 +1,5 @@
 
-var Env = {
+window.Env = {
 
     ok: true,
 

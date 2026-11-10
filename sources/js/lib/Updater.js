@@ -1,7 +1,7 @@
 
 /* global getByClass */
 
-var Updater = {
+window.Updater = {
 
     Topic: function (name) {
         this.name = name;
